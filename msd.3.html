@@ -1,50 +1,93 @@
-
-pip install transformers torch
-
-
-
-
-from transformers import AutoTokenizer, AutoModelForCausalLM
-import torch
-
-# Load the model and tokenizer
-tokenizer = AutoTokenizer.from_pretrained("microsoft/DialoGPT-medium")
-model = AutoModelForCausalLM.from_pretrained("microsoft/DialoGPT-medium")
-
-# Initialize an empty list to store the chat history
-chat_history_ids = None
-
-print("Hello! I'm a simple chatbot. Type 'quit' to end the conversation.")
-print("Device: " + ("GPU" if torch.cuda.is_available() else "CPU"))
-
-while True:
-    # Get user input
-    user_input = input("You: ")
-    
-    # Check for quit command
-    if user_input.lower() == 'quit':
-        print("Goodbye!")
-        break
-    
-    # Encode the new user input
-    new_input_ids = tokenizer.encode(user_input + tokenizer.eos_token, return_tensors='pt')
-    
-    # Append the new input to the chat history
-    # The first time, chat_history_ids is None, so we set it to the new input.
-    if chat_history_ids is None:
-        bot_input_ids = new_input_ids
-    else:
-        bot_input_ids = torch.cat([chat_history_ids, new_input_ids], dim=-1)
-    
-    # Generate a response
-    chat_history_ids = model.generate(
-        bot_input_ids,
-        max_length=1000,  # Max conversation length to prevent out of memory issues
-        pad_token_id=tokenizer.eos_token_id,
-        no_repeat_ngram_size=3
-    )
-    
-    # Decode the response and get the last part which is the chatbot's turn
-    response_text = tokenizer.decode(chat_history_ids[:, bot_input_ids.shape[-1]:][0], skip_special_tokens=True)
-    
-    print(f"Bot: {response_text}")
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body bgcolor="pink">
+    <center>
+        <h2 style="background-color:lightblue;">Student Registration Form</h2>
+        <form action="thankyou.html" method="post" enctype="multipart/form-data">
+            <table>
+                <tr>
+                    <td>Roll Number:</td>
+                    <td><input type="text" name="roll"></td>
+                </tr>
+                <tr>
+                    <td>Student Name:</td>
+                    <td>
+                        <input type="text" name="fname" placeholder="First name">
+                        <input type="text" name="lname" placeholder="Last name">
+                    </td>
+                </tr>
+                <tr>
+                    <td>Date of Birth:</td>
+                    <td><input type="date" name="dob"></td>
+                </tr>
+                <tr>
+                    <td>Password:</td>
+                    <td><input type="password" name="pass"></td>
+                </tr>
+                <tr>
+                    <td>Confirm Password:</td>
+                    <td><input type="password" name="cpass"></td>
+                </tr>
+                <tr>
+                    <td>Email:</td>
+                    <td><input type="email" name="email" placeholder="enter your email"></td>
+                </tr>
+                <tr>
+                    <td>Phone Number:</td>
+                    <td><input type="tel" name="phone" value="+91"></td>
+                </tr>
+                <tr>
+                    <td>Department:</td>
+                    <td>
+                        <input type="checkbox" name="dept" value="CSE">CSE
+                        <input type="checkbox" name="dept" value="ECE">ECE
+                        <input type="checkbox" name="dept" value="EEE">EEE
+                    </td>
+                </tr>
+                <tr>
+                    <td>Gender:</td>
+                    <td>
+                        <input type="radio" name="gender" value="Male">Male
+                        <input type="radio" name="gender" value="Female">Female
+                        <input type="radio" name="gender" value="Other">Other
+                    </td>
+                </tr>
+                <tr>
+                    <td>Course:</td>
+                    <td>
+                        <select name="course">
+                            <option>Select Current Course</option>
+                            <option>B.Tech</option>
+                            <option>M.Tech</option>
+                            <option>MCA</option>
+                            <option>BCA</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Upload Photo:</td>
+                    <td><input type="file" name="photo"></td>
+                </tr>
+                <tr>
+                    <td>City:</td>
+                    <td><input type="text" name="city"></td>
+                </tr>
+                <tr>
+                    <td>Address:</td>
+                    <td><textarea name="address" rows="4" cols="30" placeholder="Enter Address here..."></textarea></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Submit">
+                        <input type="reset" value="Reset">
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </center>
+</body>
+</html>
